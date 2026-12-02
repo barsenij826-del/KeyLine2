@@ -90,7 +90,7 @@
         "name": "Каков размер аванса, сроки разработки и где подписывается договор?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Аванс для старта составляет 30% (остальная часть — по итогу). Срок разработки: планировка 2–3 дня, визуальная часть 10–14 дней, рабочая документация 7–10 дней. В финале выдаётся распечатанный альбом и электронный PDF. Договор подписывается в нашем офисе в центре Ташкента (метро Ойбек) или на вашем объекте."
+          "text": "Аванс для старта составляет 30% (остальная часть — по итогу). Срок разработки: планировка 2–3 дня, визуальная часть 10–14 дней, рабочая документация 7–10 дней. В финале выдаётся распечатанный альбом и электронный PDF. Договор подписывается удобно для вас — при выезде специалиста на ваш объект во время обмера или в электронном виде.
         }
       },
       {
@@ -194,29 +194,40 @@
     .form-status.is-success { color: #6ce0a8; }
     .form-status.is-error { color: #ff8080; }
 
-    /* Шапка */
+    //* Шапка (единый стандарт для 7 пунктов + адаптив под 1180–1340px) */
     .header { position: sticky; top: 0; z-index: 90; background: rgba(18, 18, 17, 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-dark); }
-    .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px; }
+    .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 66px; }
     .logo { display: inline-flex; align-items: center; flex-shrink: 0; }
-    .nav { display: flex; align-items: center; gap: 16px; }
-    .nav__link { font-size: 13.5px; font-weight: 600; color: #b7b0a3; transition: color var(--tr); white-space: nowrap; }
+    .nav { display: flex; align-items: center; gap: 15px; }
+    .nav__link { position: relative; padding: 6px 0; font-size: 13.5px; font-weight: 600; color: #b7b0a3; transition: color var(--tr); white-space: nowrap; }
     .nav__link:hover, .nav__link.is-active { color: #d4a13e; }
-    .header__actions { display: flex; align-items: center; gap: 12px; }
+    .nav__link.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: #d4a13e; }
+    .header__actions { display: flex; align-items: center; gap: 10px; }
     .header__phones { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
     .header__phone { font-size: 14px; font-weight: 700; color: #f5f2eb; white-space: nowrap; }
     .header__phone:hover { color: #d4a13e; }
     .header__phone--sub { font-size: 12.5px; font-weight: 500; color: #b7b0a3; }
     .burger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; padding: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-dark); border-radius: 8px; cursor: pointer; }
     .burger span { display: block; height: 2px; width: 100%; background: #f5f2eb; border-radius: 2px; }
+    @media (max-width: 1340px) and (min-width: 1181px) {
+      .logo svg { width: 136px; height: auto; }
+      .nav { gap: 11px; }
+      .nav__link { font-size: 12.8px; }
+      .header__phone { font-size: 13px; }
+      .header__phone--sub { font-size: 11.5px; }
+      .btn--sm { padding: 9px 14px; font-size: 13px; }
+    }
 
     .mobile-menu { position: fixed; inset: 0; z-index: 150; background: rgba(12, 12, 11, 0.97); backdrop-filter: blur(12px); opacity: 0; visibility: hidden; transition: all var(--tr); }
     .mobile-menu.is-open { opacity: 1; visibility: visible; }
     .mobile-menu__inner { height: 100%; overflow-y: auto; padding: 24px 20px 40px; display: flex; flex-direction: column; }
     .mobile-menu__head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--border-dark); }
     .mobile-menu__title { font-weight: 700; font-size: 18px; color: #d4a13e; }
-    .mobile-menu__nav { display: flex; flex-direction: column; gap: 6px; margin: 22px 0; }
-    .mobile-menu__link { padding: 12px 0; font-size: 18px; font-weight: 600; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+    .mobile-menu__nav { display: flex; flex-direction: column; gap: 6px; margin: 18px 0; }
+    .mobile-menu__link { padding: 11px 0; font-size: 17px; font-weight: 600; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
     .mobile-menu__link.is-active { color: #d4a13e; }
+    .mobile-menu__sub { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .mobile-menu__sub a { padding: 6px 11px; border-radius: 999px; background: rgba(212, 161, 62, 0.12); border: 1px solid rgba(212, 161, 62, 0.35); font-size: 12.5px; font-weight: 600; color: #d4a13e; }
     .mobile-menu__contacts { margin-top: auto; padding-top: 20px; }
     .mobile-menu__label { margin: 0 0 8px; font-size: 13px; color: #b7b0a3; }
     .mobile-menu__phone { display: block; font-size: 20px; font-weight: 700; color: #d4a13e; margin-bottom: 6px; }
@@ -583,7 +594,7 @@
 </head>
 <body>
 
-  <!-- ШАПКА -->
+ <!-- ШАПКА -->
   <header class="header">
     <div class="container header__inner">
       <a href="index.html" class="logo" aria-label="KeyLine — на главную">
@@ -601,13 +612,13 @@
       </a>
 
       <nav class="nav" aria-label="Навигация">
-        <a href="index.html#tariffs" class="nav__link">Тарифы</a>
-        <a href="index.html#portfolio" class="nav__link">Портфолио</a>
+        <a href="index.html" class="nav__link">Ремонт квартир</a>
         <a href="design.html" class="nav__link is-active">Дизайн-проекты</a>
         <a href="furniture.html" class="nav__link">Мебель</a>
-        <a href="houses.html" class="nav__link">Строительство домов</a>
-        <a href="index.html#calculator" class="nav__link">Калькулятор</a>
-        <a href="index.html#blog" class="nav__link">Блог и FAQ</a>
+        <a href="houses.html" class="nav__link">Частные дома</a>
+        <a href="commercial.html" class="nav__link">Коммерция</a>
+        <a href="portfolio.html" class="nav__link">Портфолио</a>
+        <a href="blog.html" class="nav__link">Блог и FAQ</a>
       </nav>
 
       <div class="header__actions">
@@ -632,14 +643,20 @@
         <button type="button" class="modal__close" id="closeMobileMenu">&times;</button>
       </div>
       <nav class="mobile-menu__nav">
-        <a href="index.html#tariffs" class="mobile-menu__link">Тарифы на ремонт</a>
-        <a href="index.html#portfolio" class="mobile-menu__link">Портфолио объектов</a>
-        <a href="design.html" class="mobile-menu__link is-active">Дизайн-проекты и чертежи</a>
+        <a href="index.html" class="mobile-menu__link">Ремонт квартир</a>
+        <a href="design.html" class="mobile-menu__link is-active">Дизайн-проекты</a>
         <a href="furniture.html" class="mobile-menu__link">Мебель под заказ</a>
-        <a href="houses.html" class="mobile-menu__link">Строительство частных домов</a>
-        <a href="#design-calc" class="mobile-menu__link">Калькулятор дизайн-проекта</a>
-        <a href="#design-pdf" class="mobile-menu__link">Примеры альбомов (PDF)</a>
+        <a href="houses.html" class="mobile-menu__link">Частные дома</a>
+        <a href="commercial.html" class="mobile-menu__link">Коммерция (с НДС)</a>
+        <a href="portfolio.html" class="mobile-menu__link">Портфолио объектов</a>
+        <a href="blog.html" class="mobile-menu__link">Блог и FAQ</a>
       </nav>
+      <div class="mobile-menu__sub">
+        <a href="#design-tariff">Тариф ($18–$22)</a>
+        <a href="#album-inside">Состав альбома</a>
+        <a href="#design-pdf">Примеры PDF</a>
+        <a href="#design-calc">Калькулятор</a>
+      </div>
       <div class="mobile-menu__contacts">
         <p class="mobile-menu__label">Отдел продаж KeyLine</p>
         <a href="tel:+998507816719" class="mobile-menu__phone">+998 50 781 67 19</a>
@@ -1135,7 +1152,7 @@
                 <label class="calc-radio"><input type="radio" name="designTiming" value="Через 1–2 месяца"><span>Через 1–2 месяца<small>пока оцениваю бюджет</small></span></label>
               </div>
             </div>
-            </div>
+            
 
             <div class="calc-group" style="margin-bottom: 0;">
               <label class="calc-label">4. Дополнительно по желанию</label>
@@ -1187,7 +1204,7 @@
         <div class="section__head section__head--center">
           <span class="section__kicker section__kicker--dark">Вопросы и ответы</span>
           <h2 class="section__title section__title--dark">Частые вопросы о дизайн-проектах в Ташкенте</h2>
-          <p class="section__desc section__desc--dark">Всё о стоимости, 3D-визуализации, составе альбома, авансе 30% и встрече в нашем офисе у метро «Ойбек».</p>
+          <p class="section__desc section__desc--dark">Всё о стоимости, 3D-визуализации, составе альбома, авансе 30% и бесплатном выезде на обмер.</p>
         </div>
 
         <div class="faq-grid-2col" id="designFaqList">
@@ -1220,8 +1237,8 @@
             </div>
 
             <div class="faq-item">
-              <button type="button" class="faq-item__q" aria-expanded="false"><span>Как проходит оплата и где мы подписываем договор?</span><span class="faq-item__icon">+</span></button>
-              <div class="faq-item__a"><p>Мы берём небольшой аванс <strong>30%</strong> на старте (тогда как многие студии берут 50%), а оставшуюся сумму — в конце при передаче готового проекта. Договор подписываем так, как удобно вам: либо в нашем уютном офисе в центре города (метро «Ойбек»), либо прямо у вас на объекте.</p></div>
+              <button type="button" class="faq-item__q" aria-expanded="false"><span>Как проходит оплата и где подписывается договор?</span><span class="faq-item__icon">+</span></button>
+              <div class="faq-item__a"><p>Мы берём небольшой аванс <strong>30%</strong> на старте (тогда как многие студии берут 50%), а оставшуюся сумму — в конце при передаче готового проекта. Договор подписываем официально при выезде специалиста на ваш объект во время обмера или в удобном для вас формате.</p></div>
             </div>
 
             <div class="faq-item">
@@ -1242,15 +1259,15 @@
     <section class="section section--cta" id="contacts">
       <div class="container cta-box">
         <div>
-          <span class="section__kicker">Личная встреча или выезд на объект</span>
-          <h2 class="cta-box__title">Посмотрите печатные альбомы в нашем офисе у метро «Ойбек» или пригласите специалиста на обмер</h2>
-          <p class="cta-box__desc">Покажем реальные рабочие проекты, ответим на вопросы по планировке, рассчитаем дизайн-проект (от $18/м², аванс 30%) и при желании сразу сориентируем по бюджету ремонта и мебели под ключ.</p>
+          <span class="section__kicker">Бесплатный выезд на объект</span>
+          <h2 class="cta-box__title">Пригласите специалиста на обмер и посмотрите печатные альбомы вживую</h2>
+          <p class="cta-box__desc">Привезём образцы реальных рабочих альбомов на вашу квартиру или дом, ответим на вопросы по планировке, рассчитаем дизайн-проект (от $18/м², аванс 30%) и при желании сразу сориентируем по бюджету ремонта и мебели под ключ.</p>
 
           <div class="manager-card">
             <div class="manager-card__avatar">K</div>
             <div>
               <strong>Менеджер KeyLine</strong>
-              <span>Встречи в центре города (м. Ойбек), выезд на обмер и расчёт стоимости</span>
+              <span>Консультация, выезд на обмер объекта и расчёт стоимости</span>
               <div class="manager-card__phones">
                 <a href="tel:+998507816719">+998 50 781 67 19</a>
                 <a href="tel:+998908154313">+998 90 815 43 13</a>
@@ -1259,7 +1276,7 @@
           </div>
 
           <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-           <a href="https://t.me/KamillaKeyLine" target="_blank" rel="noopener noreferrer" class="btn btn--outline-gold js-tg-link" data-tg-text="Здравствуйте! Хочу вызвать специалиста на обмер для расчёта дизайн-проекта в Ташкенте.">Написать менеджеру в Telegram</a>
+            <a href="https://t.me/KamillaKeyLine" target="_blank" rel="noopener noreferrer" class="btn btn--outline-gold js-tg-link" data-tg-text="Здравствуйте! Хочу вызвать специалиста на обмер для расчёта дизайн-проекта в Ташкенте.">Написать менеджеру в Telegram</a>
             <a href="index.html#tariffs" class="btn btn--outline-light">Тарифы ремонта под ключ</a>
           </div>
         </div>
@@ -1270,7 +1287,7 @@
           <div class="form-row"><input type="text" name="name" class="input input--dark" placeholder="Ваше имя" required></div>
           <div class="form-row"><input type="tel" inputmode="tel" autocomplete="tel" name="phone" class="input input--dark js-phone-input" value="+998 " placeholder="+998 (__) ___-__-__" maxlength="22" required></div>
           <div class="form-row"><input type="text" name="comment" class="input input--dark" placeholder="ЖК и площадь квартиры (например: 82 м²)"></div>
-          <button type="submit" class="btn btn--gold btn--block">Записаться на встречу / обмер</button>
+          <button type="submit" class="btn btn--gold btn--block">Записаться на обмер объекта</button>
           <p class="form-policy">Отправляя заявку, вы соглашаетесь с <a href="privacy.html">политикой конфиденциальности</a>.</p>
           <div class="form-status" aria-live="polite"></div>
         </form>
@@ -1295,30 +1312,31 @@
             <text x="67" y="42" fill="#B7B0A3" font-family="Manrope, Segoe UI, sans-serif" font-size="8.2" font-weight="500" letter-spacing="0.9">РЕМОНТ ПОД КЛЮЧ</text>
           </svg>
         </a>
-        <p>Дизайн-проекты, ремонт квартир под ключ в Ташкенте, строительство домов и корпусная мебель под заказ.</p>
+        <p>Дизайн-проекты, ремонт квартир и коммерции под ключ в Ташкенте, строительство домов и корпусная мебель под заказ.</p>
       </div>
       <div class="footer__col">
-        <h4>Навигация</h4>
-        <a href="index.html#tariffs">Тарифы на ремонт</a>
-        <a href="portfolio.html">Полное портфолио</a>
-        <a href="#design-calc">Калькулятор дизайна</a>
+        <h4>На этой странице</h4>
+        <a href="#design-tariff">Единый тариф ($18–$22/м²)</a>
+        <a href="#album-inside">Состав рабочего альбома</a>
         <a href="#design-pdf">Примеры альбомов (PDF)</a>
-        <a href="blog.html">База знаний и статьи</a>
+        <a href="#design-calc">Калькулятор дизайна</a>
         <a href="#design-faq">Вопросы о проекте</a>
+        <a href="portfolio.html">Портфолио объектов</a>
       </div>
       <div class="footer__col">
         <h4>Услуги и направления</h4>
-        <a href="index.html#tariffs">Ремонт квартир (от $120/м²)</a>
+        <a href="index.html">Ремонт квартир (от $120/м²)</a>
         <a href="design.html">Дизайн-проекты (от $18/м²)</a>
         <a href="furniture.html">Корпусная мебель под заказ</a>
-        <a href="houses.html">Строительство частных домов</a>
+        <a href="houses.html">Строительство домов (от $300/м²)</a>
+        <a href="commercial.html">Коммерция и офисы (с НДС)</a>
       </div>
       <div class="footer__col">
         <h4>Контакты в Ташкенте</h4>
         <a href="tel:+998507816719" class="footer__phone">+998 50 781 67 19</a>
         <a href="tel:+998908154313" class="footer__phone">+998 90 815 43 13</a>
         <a href="https://t.me/KamillaKeyLine" target="_blank" rel="noopener noreferrer" class="link-gold js-tg-link" data-tg-text="Здравствуйте! Пишу с сайта KeyLine по поводу дизайн-проекта.">Telegram: @KamillaKeyLine</a>
-        <span class="footer__note">Офис в центре города (м. Ойбек) или выезд на объект</span>
+        <span class="footer__note">Выезд на обмер и консультации по Ташкенту</span>
       </div>
     </div>
     <div class="container footer__bottom">
@@ -1356,14 +1374,14 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА 1: ЗАКАЗ ОБМЕРА ИЛИ ВСТРЕЧИ В ОФИСЕ -->
+  <!-- МОДАЛКА 1: ЗАКАЗ ОБМЕРА -->
   <div class="modal" id="callbackModal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal__backdrop js-close-modal"></div>
     <div class="modal__dialog">
       <button type="button" class="modal__close js-close-modal" aria-label="Закрыть">&times;</button>
-      <span class="section__kicker">Обмер на объекте или встреча в офисе (м. Ойбек)</span>
+      <span class="section__kicker">Бесплатный выезд специалиста на объект</span>
       <h3 class="modal__title">Заказать дизайн-проект</h3>
-      <p class="modal__desc">Оставьте номер телефона — наш менеджер перезвонит вам, уточнит площадь и предложит удобное время для замера или встречи в центре города.</p>
+      <p class="modal__desc">Оставьте номер телефона — наш менеджер перезвонит вам, уточнит площадь и согласует удобное время для замера объекта.</p>
       <form class="js-lead-form" id="modalLeadForm" data-form-source="Дизайн — Модалка заказа обмера">
         <div class="form-row"><input type="text" name="name" class="input input--dark" placeholder="Ваше имя" required></div>
         <div class="form-row"><input type="tel" inputmode="tel" autocomplete="tel" name="phone" class="input input--dark js-phone-input" value="+998 " placeholder="+998 (__) ___-__-__" maxlength="22" required></div>
@@ -1384,7 +1402,7 @@
       <button type="button" class="modal__close js-close-modal" aria-label="Закрыть">&times;</button>
       <span class="section__kicker">Прямая связь с отделом продаж</span>
       <h3 class="modal__title">Позвонить в KeyLine</h3>
-      <p class="modal__desc">Наш менеджер ответит на вопросы по дизайн-проекту, срокам (19–27 дней) и запишет на обмер или встречу в офисе у метро «Ойбек».</p>
+      <p class="modal__desc">Наш менеджер ответит на вопросы по дизайн-проекту, срокам (19–27 дней) и запишет на бесплатный обмер объекта.</p>
       <div class="call-list">
         <a href="tel:+998507816719" class="call-item"><span>Основной номер</span><strong>+998 50 781 67 19</strong></a>
         <a href="tel:+998908154313" class="call-item"><span>Доп. номер</span><strong>+998 90 815 43 13</strong></a>
@@ -1516,10 +1534,10 @@
       const chkRep = document.getElementById('calcRepair');
       const chkFurn = document.getElementById('calcFurniture');
 
-      window.getCalcSummary = () => {
+   window.getCalcSummary = () => {
         const area = Math.max(25, Math.min(500, Number(areaIn?.value) || 75));
         const prop = document.querySelector('input[name="designProperty"]:checked')?.value || 'Новостройка';
-        const meeting = document.querySelector('input[name="designMeeting"]:checked')?.value || 'Офис у метро Ойбек';
+        const timing = document.querySelector('input[name="designTiming"]:checked')?.value || 'В ближайшее время';
 
         let rate = 20;
         let rateDesc = 'от 60 до 99 м²';
@@ -1536,7 +1554,7 @@
         const fmt = (n) => '$' + Math.round(n).toLocaleString('ru-RU');
 
         return {
-          area, prop, meeting, rate, rateDesc,
+          area, prop, timing, rate, rateDesc,
           totalStr: fmt(total),
           advanceStr: fmt(advance),
           need3d: Boolean(chk3d?.checked),
@@ -1559,17 +1577,14 @@
         ].filter(Boolean).join(', ');
 
         document.getElementById('calcTgBtn').href = buildTgUrl(
-          `Здравствуйте! Сделал(а) расчёт дизайн-проекта на сайте KeyLine:\n• Объект: ${s.prop}\n• Площадь: ${s.area} м² (ставка $${s.rate}/м²)\n• Стоимость проекта: ${s.totalStr} (аванс 30%: ${s.advanceStr})\n• Подписание договора: ${s.meeting}\n• Дополнительно: ${extras}\nХочу обсудить детали и записаться на обмер.`
+          `Здравствуйте! Сделал(а) расчёт дизайн-проекта на сайте KeyLine:\n• Объект: ${s.prop}\n• Площадь: ${s.area} м² (ставка $${s.rate}/м²)\n• Стоимость проекта: ${s.totalStr} (аванс 30%: ${s.advanceStr})\n• Планируемый старт: ${s.timing}\n• Дополнительно: ${extras}\nХочу обсудить детали и записаться на обмер.`
         );
       };
 
       areaRng?.addEventListener('input', () => { areaIn.value = areaRng.value; updateDesignCalc(); });
       areaIn?.addEventListener('input', () => { const v = parseInt(areaIn.value, 10); if (!isNaN(v)) areaRng.value = Math.max(30, Math.min(250, v)); updateDesignCalc(); });
       areaIn?.addEventListener('blur', () => { const v = parseInt(areaIn.value, 10); areaIn.value = isNaN(v) ? 75 : Math.max(25, Math.min(500, v)); updateDesignCalc(); });
-      document.querySelectorAll('input[name="designProperty"], input[name="designMeeting"]').forEach((r) => r.addEventListener('change', updateDesignCalc));
-      [chk3d, chkRep, chkFurn].forEach((c) => c?.addEventListener('change', updateDesignCalc));
-      updateDesignCalc();
-
+      document.querySelectorAll('input[name="designProperty"], input[name="designTiming"]').forEach((r) => r.addEventListener('change', updateDesignCalc));
       // Кнопки «Рассчитать такой проект» из карточек PDF
       document.querySelectorAll('.js-calc-scroll').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1665,7 +1680,7 @@
           let calc = '';
           if (form.dataset.isCalc === 'true') {
             const s = window.getCalcSummary();
-            calc = `\n🎨 <b>Расчёт дизайн-проекта:</b>\n• Объект: ${esc(s.prop)}\n• Площадь: ${s.area} м² (ставка $${s.rate}/м²)\n• Стоимость: ${esc(s.totalStr)} | Аванс 30%: ${esc(s.advanceStr)}\n• Договор: ${esc(s.meeting)}\n• 3D по запросу: ${s.need3d ? 'Да' : 'Нет'} | Ремонт: ${s.needRep ? 'Да' : 'Нет'} | Мебель: ${s.needFurn ? 'Да' : 'Нет'}`;
+            calc = `\n🎨 <b>Расчёт дизайн-проекта:</b>\n• Объект: ${esc(s.prop)}\n• Площадь: ${s.area} м² (ставка $${s.rate}/м²)\n• Стоимость: ${esc(s.totalStr)} | Аванс 30%: ${esc(s.advanceStr)}\n• Старт: ${esc(s.timing)}\n• 3D по запросу: ${s.need3d ? 'Да' : 'Нет'} | Ремонт: ${s.needRep ? 'Да' : 'Нет'} | Мебель: ${s.needFurn ? 'Да' : 'Нет'}`;
           }
 
           const msg = `🎨 <b>Заявка на ДИЗАЙН-ПРОЕКТ — KeyLine</b>\n\n👤 <b>Имя:</b> ${esc(name)}\n📞 <b>Телефон:</b> ${esc(phone)}\n💬 <b>Связь:</b> ${esc(messenger)}\n${comment ? `📝 <b>Комментарий:</b> ${esc(comment)}\n` : ''}${calc}\n\n📍 <b>Страница:</b> ${esc(document.title)}\n🔗 <b>URL:</b> ${esc(window.location.href)}\n🔘 <b>Блок:</b> ${esc(form.dataset.formSource || 'Форма дизайна')}\n📊 <b>UTM:</b> ${esc(getUtm())}`;
@@ -1761,7 +1776,7 @@
         '.single-tariff-card',
         '.stage-row',
         '.office-note',
-        '.pain-card',
+        '.quote-card', '.pain-card',
         '.turnkey-banner',
         '.album-group',
         '.pdf-card',
