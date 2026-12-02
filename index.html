@@ -114,32 +114,44 @@
     .form-status.is-error { color: #ff8080; }
 
     /* Шапка */
+    /* Шапка (единый стандарт для 7 пунктов + адаптив под 1180–1340px) */
     .header { position: sticky; top: 0; z-index: 90; background: rgba(18, 18, 17, 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-dark); }
-    .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px; }
+    .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 66px; }
     .logo { display: inline-flex; align-items: center; flex-shrink: 0; }
-    .nav { display: flex; align-items: center; gap: 16px; }
-    .nav__link { font-size: 13.5px; font-weight: 600; color: #b7b0a3; transition: color var(--tr); white-space: nowrap; }
-    .nav__link:hover { color: #d4a13e; }
-    .header__actions { display: flex; align-items: center; gap: 12px; }
+    .nav { display: flex; align-items: center; gap: 15px; }
+    .nav__link { position: relative; padding: 6px 0; font-size: 13.5px; font-weight: 600; color: #b7b0a3; transition: color var(--tr); white-space: nowrap; }
+    .nav__link:hover, .nav__link.is-active { color: #d4a13e; }
+    .nav__link.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: #d4a13e; }
+    .header__actions { display: flex; align-items: center; gap: 10px; }
     .header__phones { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
     .header__phone { font-size: 14px; font-weight: 700; color: #f5f2eb; white-space: nowrap; }
     .header__phone:hover { color: #d4a13e; }
     .header__phone--sub { font-size: 12.5px; font-weight: 500; color: #b7b0a3; }
     .burger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; padding: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-dark); border-radius: 8px; cursor: pointer; }
     .burger span { display: block; height: 2px; width: 100%; background: #f5f2eb; border-radius: 2px; }
+    @media (max-width: 1340px) and (min-width: 1181px) {
+      .logo svg { width: 136px; height: auto; }
+      .nav { gap: 11px; }
+      .nav__link { font-size: 12.8px; }
+      .header__phone { font-size: 13px; }
+      .header__phone--sub { font-size: 11.5px; }
+      .btn--sm { padding: 9px 14px; font-size: 13px; }
+    }
 
     .mobile-menu { position: fixed; inset: 0; z-index: 150; background: rgba(12, 12, 11, 0.97); backdrop-filter: blur(12px); opacity: 0; visibility: hidden; transition: all var(--tr); }
     .mobile-menu.is-open { opacity: 1; visibility: visible; }
     .mobile-menu__inner { height: 100%; overflow-y: auto; padding: 24px 20px 40px; display: flex; flex-direction: column; }
     .mobile-menu__head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--border-dark); }
     .mobile-menu__title { font-weight: 700; font-size: 18px; color: #d4a13e; }
-    .mobile-menu__nav { display: flex; flex-direction: column; gap: 6px; margin: 22px 0; }
-    .mobile-menu__link { padding: 12px 0; font-size: 18px; font-weight: 600; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+    .mobile-menu__nav { display: flex; flex-direction: column; gap: 6px; margin: 18px 0; }
+    .mobile-menu__link { padding: 11px 0; font-size: 17px; font-weight: 600; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+    .mobile-menu__link.is-active { color: #d4a13e; }
+    .mobile-menu__sub { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .mobile-menu__sub a { padding: 6px 11px; border-radius: 999px; background: rgba(212, 161, 62, 0.12); border: 1px solid rgba(212, 161, 62, 0.35); font-size: 12.5px; font-weight: 600; color: #d4a13e; }
     .mobile-menu__contacts { margin-top: auto; padding-top: 20px; }
     .mobile-menu__label { margin: 0 0 8px; font-size: 13px; color: #b7b0a3; }
     .mobile-menu__phone { display: block; font-size: 20px; font-weight: 700; color: #d4a13e; margin-bottom: 6px; }
     .mobile-menu__cta { display: grid; gap: 10px; margin-top: 16px; }
-
    /* Hero на фоне фото + компактная карточка кейса */
     .hero { position: relative; overflow: hidden; padding: 36px 0 74px; min-height: clamp(480px, 76vh, 620px); display: flex; align-items: center; background: radial-gradient(circle at 80% 20%, rgba(212, 161, 62, 0.14), transparent 50%), #121211; }
     .hero__bg-img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; pointer-events: none; }
@@ -554,7 +566,9 @@
 </head>
 <body>
 
-  <!-- ШАПКА -->
+  <
+  </header>
+<!-- ШАПКА -->
   <header class="header">
     <div class="container header__inner">
       <a href="#top" class="logo" aria-label="KeyLine">
@@ -572,13 +586,13 @@
       </a>
 
       <nav class="nav" aria-label="Навигация">
-        <a href="#tariffs" class="nav__link">Тарифы</a>
-        <a href="#portfolio" class="nav__link">Портфолио</a>
+        <a href="#top" class="nav__link is-active">Ремонт квартир</a>
         <a href="design.html" class="nav__link">Дизайн-проекты</a>
-        <a href="#furniture" class="nav__link">Мебель</a>
-        <a href="houses.html" class="nav__link">Строительство домов</a>
-        <a href="#calculator" class="nav__link">Калькулятор</a>
-        <a href="#blog" class="nav__link">Блог и FAQ</a>
+        <a href="furniture.html" class="nav__link">Мебель</a>
+        <a href="houses.html" class="nav__link">Частные дома</a>
+        <a href="commercial.html" class="nav__link">Коммерция</a>
+        <a href="portfolio.html" class="nav__link">Портфолио</a>
+        <a href="blog.html" class="nav__link">Блог и FAQ</a>
       </nav>
 
       <div class="header__actions">
@@ -586,7 +600,7 @@
           <a href="tel:+998507816719" class="header__phone">+998 50 781 67 19</a>
           <a href="tel:+998908154313" class="header__phone header__phone--sub">+998 90 815 43 13</a>
         </div>
-        <a href="https://t.me/KamillaKeyLine" target="_blank" rel="noopener noreferrer" class="btn btn--tg-icon js-tg-link" data-tg-text="Здравствуйте, Камилла! Зашёл(ла) на сайт KeyLine. Хочу проконсультироваться по ремонту квартиры под ключ в Ташкенте." aria-label="Telegram">
+        <a href="https://t.me/KamillaKeyLine" target="_blank" rel="noopener noreferrer" class="btn btn--tg-icon js-tg-link" data-tg-text="Здравствуйте! Зашёл(ла) на сайт KeyLine. Хочу проконсультироваться по ремонту квартиры под ключ в Ташкенте." aria-label="Telegram">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 3.47a1.16 1.16 0 0 0-1.2-.18L2.68 10.67a1.13 1.13 0 0 0 .06 2.13l4.64 1.54 1.77 5.58a1 1 0 0 0 1.66.41l2.63-2.55 4.82 3.55a1.15 1.15 0 0 0 1.81-.68l2.89-15.9a1.17 1.17 0 0 0-.02-1.28ZM9.65 14.3l-.35 3.63-1.15-3.65 9.83-6.43-8.33 6.45Z"/></svg>
         </a>
         <button type="button" class="btn btn--gold btn--sm js-open-modal" data-modal="callbackModal" data-source="Шапка сайта — Заказать замер">Заказать замер</button>
@@ -603,25 +617,32 @@
         <button type="button" class="modal__close" id="closeMobileMenu">&times;</button>
       </div>
       <nav class="mobile-menu__nav">
-        <a href="#tariffs" class="mobile-menu__link">Тарифы</a>
-        <a href="#portfolio" class="mobile-menu__link">Портфолио объектов</a>
-        <a href="design.html" class="mobile-menu__link">Дизайн-проекты и 3D</a>
-        <a href="#furniture" class="mobile-menu__link">Мебель под заказ</a>
-        <a href="houses.html" class="mobile-menu__link">Строительство частных домов</a>
-        <a href="#calculator" class="mobile-menu__link">Калькулятор сметы</a>
-        <a href="#blog" class="mobile-menu__link">Вопросы и статьи</a>
+        <a href="#top" class="mobile-menu__link is-active">Ремонт квартир</a>
+        <a href="design.html" class="mobile-menu__link">Дизайн-проекты</a>
+        <a href="furniture.html" class="mobile-menu__link">Мебель под заказ</a>
+        <a href="houses.html" class="mobile-menu__link">Частные дома</a>
+        <a href="commercial.html" class="mobile-menu__link">Коммерция (с НДС)</a>
+        <a href="portfolio.html" class="mobile-menu__link">Портфолио объектов</a>
+        <a href="blog.html" class="mobile-menu__link">Блог и FAQ</a>
       </nav>
+      <div class="mobile-menu__sub">
+        <a href="#tariffs">Тарифы</a>
+        <a href="#portfolio">Объекты ЖК</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#blog">Вопросы</a>
+      </div>
       <div class="mobile-menu__contacts">
-       <p class="mobile-menu__label">Отдел продаж KeyLine</p>
+        <p class="mobile-menu__label">Отдел продаж KeyLine</p>
         <a href="tel:+998507816719" class="mobile-menu__phone">+998 50 781 67 19</a>
         <a href="tel:+998908154313" class="mobile-menu__phone">+998 90 815 43 13</a>
         <div class="mobile-menu__cta">
-          <a href="https://t.me/KamillaKeyLine" target="_blank" rel="noopener noreferrer" class="btn btn--outline-gold btn--block js-tg-link" data-tg-text="Здравствуйте, Камилла! Хочу рассчитать стоимость ремонта квартиры под ключ в Ташкенте.">Написать в Telegram</a>
+          <a href="https://t.me/KamillaKeyLine" target="_blank" rel="noopener noreferrer" class="btn btn--outline-gold btn--block js-tg-link" data-tg-text="Здравствуйте! Хочу рассчитать стоимость ремонта квартиры под ключ в Ташкенте.">Написать менеджеру в Telegram</a>
           <button type="button" class="btn btn--gold btn--block js-open-modal" data-modal="callbackModal" data-source="Мобильное меню — Замер">Записаться на замер</button>
         </div>
       </div>
     </div>
   </div>
+  
 
   <main id="top">
 
@@ -1055,7 +1076,7 @@
 
   </main>
 
-  <!-- ФУТЕР -->
+ <!-- ФУТЕР -->
   <footer class="footer">
     <div class="container footer__grid">
       <div class="footer__brand">
@@ -1071,29 +1092,30 @@
             <text x="67" y="42" fill="#B7B0A3" font-family="Manrope, Segoe UI, sans-serif" font-size="8.2" font-weight="500" letter-spacing="0.9">РЕМОНТ ПОД КЛЮЧ</text>
           </svg>
         </a>
-        <p>Ремонт квартир под ключ в новостройках и вторичном жилье Ташкента, дизайн-проекты и корпусная мебель под заказ.</p>
+        <p>Ремонт квартир и коммерческих объектов под ключ в Ташкенте, дизайн-проекты, строительство домов и корпусная мебель под заказ.</p>
       </div>
-     <div class="footer__col">
-        <h4>Навигация</h4>
-        <a href="#tariffs">Тарифы и цены</a>
-        <a href="portfolio.html">Полное портфолио</a>
+      <div class="footer__col">
+        <h4>На этой странице</h4>
+        <a href="#tariffs">Тарифы на ремонт (от $120/м²)</a>
+        <a href="#portfolio">Избранные объекты ЖК</a>
         <a href="#calculator">Калькулятор стоимости</a>
         <a href="#engineering">Почему KeyLine</a>
-        <a href="blog.html">База знаний и статьи</a>
-        <a href="blog.html#faq">Вопросы и ответы (FAQ)</a>
+        <a href="portfolio.html">Полное портфолио</a>
+        <a href="blog.html">Блог и FAQ</a>
       </div>
       <div class="footer__col">
         <h4>Услуги и направления</h4>
-        <a href="#tariffs">Ремонт квартир (от $120/м²)</a>
-        <a href="design.html">Дизайн-проекты и 3D</a>
+        <a href="index.html">Ремонт квартир (от $120/м²)</a>
+        <a href="design.html">Дизайн-проекты (от $18/м²)</a>
         <a href="furniture.html">Корпусная мебель под заказ</a>
-        <a href="houses.html">Строительство частных домов</a>
+        <a href="houses.html">Строительство домов (от $300/м²)</a>
+        <a href="commercial.html">Коммерция и офисы (с НДС)</a>
       </div>
       <div class="footer__col">
         <h4>Контакты в Ташкенте</h4>
         <a href="tel:+998507816719" class="footer__phone">+998 50 781 67 19</a>
         <a href="tel:+998908154313" class="footer__phone">+998 90 815 43 13</a>
-        <a href="https://t.me/KamillaKeyLine" target="_blank" rel="noopener noreferrer" class="link-gold js-tg-link" data-tg-text="Здравствуйте, Камилла! Пишу с сайта KeyLine по поводу ремонта квартиры.">Telegram: @KamillaKeyLine</a>
+        <a href="https://t.me/KamillaKeyLine" target="_blank" rel="noopener noreferrer" class="link-gold js-tg-link" data-tg-text="Здравствуйте! Пишу с сайта KeyLine по поводу ремонта квартиры.">Telegram: @KamillaKeyLine</a>
         <span class="footer__note">Консультации и запись на замер</span>
       </div>
     </div>
@@ -1103,7 +1125,6 @@
       <span>Ташкент, Республика Узбекистан</span>
     </div>
   </footer>
-
   <!-- ПЛАВАЮЩИЙ ВИДЖЕТ СВЯЗИ -->
   <div class="contact-fab" id="contactFab">
     <div class="contact-fab__menu" aria-hidden="true">
@@ -1302,7 +1323,7 @@
         ]
       }
     ];
-const buildTgUrl = (msg) => `https://t.me/${TELEGRAM_CONFIG.managerUsername}?text=${encodeURIComponent(msg)}`;
+const buildTgUrl = (msg) => `https://t.me/${TELEGRAM_CONFIG.managerUsername}?text=${encodeURIComponent(String(msg).replace(/,\s*Камилла/gi, ''))}`;
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
     function bindSmartImage(img) {
