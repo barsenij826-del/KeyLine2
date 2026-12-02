@@ -90,6 +90,98 @@
     .form-policy { margin: 10px 0 0; font-size: 11.5px; color: var(--text-muted-light); line-height: 1.4; text-align: center; }
     .form-policy a { color: var(--gold); text-decoration: underline; }
 
+   <!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Портфолио объектов KeyLine — Ремонт квартир под ключ в Ташкенте</title>
+  <meta name="description" content="Расширенное портфолио выполненных ремонтов KeyLine в Ташкенте скоро обновится. Получите актуальные PDF-каталоги с объектами и ценами в Telegram.">
+  <!-- Когда выложите полный список проектов на этой странице, замените noindex на index -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #121211;
+      --bg-charcoal: #1c1b19;
+      --bg-light: #f6f4ef;
+      --bg-stone: #ece8e0;
+      --gold: #d4a13e;
+      --gold-hover: #e5b95c;
+      --text-light: #f5f2eb;
+      --text-muted-light: #b7b0a3;
+      --text-dark: #191816;
+      --text-muted-dark: #5c574f;
+      --border-dark: rgba(255, 255, 255, 0.11);
+      --border-light: rgba(25, 24, 22, 0.12);
+      --tr: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Manrope', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-light);
+      background: var(--bg-dark);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.modal-open { overflow: hidden; }
+    main { flex: 1; display: flex; flex-direction: column; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+    .btn, button, a { touch-action: manipulation; }
+    [hidden] { display: none !important; }
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+    .text-serif-italic { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; color: var(--gold); font-size: 1.12em; }
+    .link-gold { color: var(--gold); font-weight: 600; transition: color var(--tr); }
+    .link-gold:hover { color: var(--gold-hover); text-decoration: underline; }
+
+    /* Плавное появление элементов */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal-ready .reveal-item {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+                    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+        will-change: opacity, transform;
+      }
+      .reveal-ready .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Кнопки и поля */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 24px; border-radius: 8px; font-weight: 700; font-size: 15px; line-height: 1.2; cursor: pointer; border: 1px solid transparent; transition: all var(--tr); text-align: center; }
+    .btn--sm { padding: 10px 18px; font-size: 14px; }
+    .btn--lg { padding: 15px 26px; font-size: 15.5px; }
+    .btn--block { width: 100%; }
+    .btn--gold { background: var(--gold); color: #121211; box-shadow: 0 10px 26px rgba(212, 161, 62, 0.25); }
+    .btn--gold:hover { background: var(--gold-hover); transform: translateY(-2px); box-shadow: 0 14px 32px rgba(212, 161, 62, 0.36); }
+    .btn--outline-gold { background: transparent; color: var(--gold); border-color: rgba(212, 161, 62, 0.4); }
+    .btn--outline-gold:hover { background: rgba(212, 161, 62, 0.14); border-color: var(--gold); }
+    .btn--outline-light { background: rgba(255, 255, 255, 0.05); color: var(--text-light); border-color: rgba(255, 255, 255, 0.26); }
+    .btn--outline-light:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--text-light); }
+    .btn--tg-icon { width: 40px; height: 40px; padding: 0; border-radius: 50%; background: rgba(212, 161, 62, 0.14); border-color: rgba(212, 161, 62, 0.35); color: var(--gold); }
+    .btn--tg-icon:hover { background: var(--gold); color: #121211; }
+
+    .input { width: 100%; padding: 14px 16px; border-radius: 8px; font-size: 15px; outline: none; transition: border-color var(--tr), box-shadow var(--tr); }
+    .input--dark { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); color: var(--text-light); }
+    .input--dark::placeholder { color: var(--text-muted-light); }
+    .input--dark:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 161, 62, 0.2); }
+    .form-row { margin-bottom: 12px; }
+    .form-status { margin-top: 10px; font-size: 13.5px; line-height: 1.45; min-height: 18px; }
+    .form-status.is-success { color: #6ce0a8; }
+    .form-status.is-error { color: #ff8080; }
+    .form-policy { margin: 10px 0 0; font-size: 11.5px; color: var(--text-muted-light); line-height: 1.4; text-align: center; }
+    .form-policy a { color: var(--gold); text-decoration: underline; }
+
     /* Шапка */
     .header { position: sticky; top: 0; z-index: 90; background: rgba(18, 18, 17, 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-dark); }
     .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px; }
@@ -270,12 +362,12 @@
       </a>
 
       <nav class="nav" aria-label="Навигация">
-        <a href="index.html#tariffs" class="nav__link">Тарифы</a>
-        <a href="portfolio.html" class="nav__link is-active">Портфолио</a>
+        <a href="index.html" class="nav__link">Ремонт квартир</a>
         <a href="design.html" class="nav__link">Дизайн-проекты</a>
         <a href="furniture.html" class="nav__link">Мебель</a>
-        <a href="houses.html" class="nav__link">Строительство домов</a>
-        <a href="index.html#calculator" class="nav__link">Калькулятор</a>
+        <a href="houses.html" class="nav__link">Частные дома</a>
+        <a href="commercial.html" class="nav__link">Коммерция</a>
+        <a href="portfolio.html" class="nav__link is-active">Портфолио</a>
         <a href="blog.html" class="nav__link">Блог и FAQ</a>
       </nav>
 
@@ -301,14 +393,19 @@
         <button type="button" class="modal__close" id="closeMobileMenu" aria-label="Закрыть меню">&times;</button>
       </div>
       <nav class="mobile-menu__nav">
-        <a href="index.html#tariffs" class="mobile-menu__link">Тарифы на ремонт (от $120/м²)</a>
-        <a href="portfolio.html" class="mobile-menu__link is-active">Портфолио объектов</a>
-        <a href="design.html" class="mobile-menu__link">Дизайн-проекты и 3D</a>
+        <a href="index.html" class="mobile-menu__link">Ремонт квартир</a>
+        <a href="design.html" class="mobile-menu__link">Дизайн-проекты</a>
         <a href="furniture.html" class="mobile-menu__link">Мебель под заказ</a>
-        <a href="houses.html" class="mobile-menu__link">Строительство частных домов</a>
-        <a href="index.html#calculator" class="mobile-menu__link">Калькулятор сметы</a>
-        <a href="blog.html" class="mobile-menu__link">Вопросы и статьи</a>
+        <a href="houses.html" class="mobile-menu__link">Частные дома</a>
+        <a href="commercial.html" class="mobile-menu__link">Коммерция (с НДС)</a>
+        <a href="portfolio.html" class="mobile-menu__link is-active">Портфолио объектов</a>
+        <a href="blog.html" class="mobile-menu__link">Блог и FAQ</a>
       </nav>
+      <div class="mobile-menu__sub">
+        <a href="index.html#portfolio">Примеры ЖК</a>
+        <a href="design.html#design-pdf">Альбомы PDF</a>
+        <a href="blog.html#smeta-table">Сметы 15 ЖК</a>
+      </div>
       <div class="mobile-menu__contacts">
         <p class="mobile-menu__label">Отдел продаж KeyLine</p>
         <a href="tel:+998507816719" class="mobile-menu__phone">+998 50 781 67 19</a>
@@ -320,44 +417,46 @@
       </div>
     </div>
   </div>
-
-  <!-- ОСНОВНОЙ БЛОК COMING SOON -->
+ <!-- ОСНОВНОЙ БЛОК COMING SOON -->
   <main>
     <section class="soon-section">
       <div class="container soon-grid">
         <div>
-          <div class="eyebrow"><span class="eyebrow__dot"></span>Coming Soon • Обновление раздела</div>
+          <div class="eyebrow"><span class="eyebrow__dot"></span>Coming Soon • Единый каталог проектов</div>
           <h1 class="soon-title">Полный каталог объектов <br><span class="text-serif-italic">скоро появится здесь</span></h1>
-          <p class="soon-desc">Сейчас мы обновляем инфраструктуру сайта и готовим расширенную галерею с подробными фотоотчётами и сметами по всем сданным квартирам в Ташкенте. Раздел скоро заработает, а пока мы с радостью отправим полное портфолио вам напрямую в Telegram.</p>
+          <p class="soon-desc">Сейчас мы собираем в единую галерею все наши направления: ремонты квартир, дизайн-проекты, частные дома, мебель под заказ и коммерческие помещения в Ташкенте. Раздел скоро заработает, а пока мы с радостью отправим нужные презентации и сметы напрямую в Telegram.</p>
 
           <div class="soon-actions">
-            <a href="https://t.me/KamillaKeyLine" target="_blank" rel="noopener noreferrer" class="btn btn--gold btn--lg js-tg-link" data-tg-text="Здравствуйте! Видел(а), что раздел Портфолио на сайте сейчас обновляется. Отправьте, пожалуйста, актуальный каталог выполненных работ KeyLine в Telegram.">
+            <a href="https://t.me/KamillaKeyLine" target="_blank" rel="noopener noreferrer" class="btn btn--gold btn--lg js-tg-link" data-tg-text="Здравствуйте! Видел(а), что общий раздел Портфолио на сайте сейчас обновляется. Отправьте, пожалуйста, актуальный каталог выполненных работ KeyLine в Telegram.">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 3.47a1.16 1.16 0 0 0-1.2-.18L2.68 10.67a1.13 1.13 0 0 0 .06 2.13l4.64 1.54 1.77 5.58a1 1 0 0 0 1.66.41l2.63-2.55 4.82 3.55a1.15 1.15 0 0 0 1.81-.68l2.89-15.9a1.17 1.17 0 0 0-.02-1.28ZM9.65 14.3l-.35 3.63-1.15-3.65 9.83-6.43-8.33 6.45Z"/></svg>
               Получить портфолио в Telegram
             </a>
             <button type="button" class="btn btn--outline-light btn--lg js-open-modal" data-modal="callbackModal" data-source="Страница Портфолио (Coming Soon) — Заявка на каталог/замер">Заказать смету и замер</button>
           </div>
 
-          <a href="index.html#portfolio" class="soon-back">← Посмотреть избранные проекты на главной странице</a>
+          <div style="display:flex;flex-wrap:wrap;gap:16px;">
+            <a href="index.html#portfolio" class="soon-back">← Примеры квартир в ЖК</a>
+            <a href="design.html#design-pdf" class="soon-back">→ Скачать PDF дизайн-проектов</a>
+          </div>
         </div>
 
         <div class="soon-card reveal-item">
           <span class="soon-card__kicker">Доступно прямо сейчас в Telegram</span>
-          <h2 class="soon-card__title">Пришлём закрытый каталог с реальными фото и бюджетами</h2>
-          <p class="soon-card__text">Пока страница наполняется, наш менеджер за пару минут перешлёт вам подборку готовых презентаций под ваш запрос:</p>
+          <h2 class="soon-card__title">Пришлём закрытый каталог с реальными фото и сметами</h2>
+          <p class="soon-card__text">Пока единое портфолио наполняется, наш менеджер за пару минут перешлёт вам подборку под вашу задачу:</p>
 
           <div class="soon-catalogs">
             <div class="soon-catalog-item">
-              <strong>Каталог COMFORT ($193 — $257 / м²)</strong>
-              <span>Сданные квартиры в ЖК Olmos, Xon Saroy, Mavera Town, Zenit, NRG Park, ул. Нукус — фото до/после и точные сроки.</span>
+              <strong>Квартиры COMFORT ($193 — $257 / м²) и DESIGN ($283 — $611 / м²)</strong>
+              <span>Проекты в ЖК Tashkent City, Nest One, Boulevard, NRG Oybek, Parkent Plaza, Mirabad Avenue, Olmos, Xon Saroy, Mavera Town и др.</span>
             </div>
             <div class="soon-catalog-item">
-              <strong>Каталог DESIGN ($283 — $611 / м²)</strong>
-              <span>Проекты в ЖК Tashkent City, Nest One, Boulevard, NRG Oybek, Parkent Plaza, Mirabad Avenue, Эволюция.</span>
+              <strong>Дизайн-альбомы (PDF), дома и меблировка</strong>
+              <span>Готовые рабочие дизайн-проекты с развёртками, концепции частных домов и примеры корпусной мебели под заказ.</span>
             </div>
           </div>
 
-          <a href="https://t.me/KamillaKeyLine" target="_blank" rel="noopener noreferrer" class="btn btn--outline-gold btn--block js-tg-link" data-tg-text="Здравствуйте! Пришлите, пожалуйста, PDF-каталоги объектов KeyLine (Comfort и Design) с фото и ценами.">Запросить каталоги в Telegram →</a>
+          <a href="https://t.me/KamillaKeyLine" target="_blank" rel="noopener noreferrer" class="btn btn--outline-gold btn--block js-tg-link" data-tg-text="Здравствуйте! Пришлите, пожалуйста, каталоги объектов KeyLine с фото, сроками и сметами.">Запросить каталоги в Telegram →</a>
           <p class="soon-card__note">Также можем организовать живой показ текущих объектов в Ташкенте.</p>
         </div>
       </div>
@@ -380,29 +479,30 @@
             <text x="67" y="42" fill="#B7B0A3" font-family="Manrope, Segoe UI, sans-serif" font-size="8.2" font-weight="500" letter-spacing="0.9">РЕМОНТ ПОД КЛЮЧ</text>
           </svg>
         </a>
-        <p>Ремонт квартир под ключ в новостройках и вторичном жилье Ташкента, дизайн-проекты и корпусная мебель под заказ.</p>
+        <p>Ремонт квартир и коммерческих объектов под ключ в Ташкенте, дизайн-проекты, строительство домов и корпусная мебель под заказ.</p>
       </div>
       <div class="footer__col">
-        <h4>Навигация</h4>
-        <a href="index.html#tariffs">Тарифы и цены</a>
-        <a href="portfolio.html">Полное портфолио</a>
-        <a href="index.html#calculator">Калькулятор стоимости</a>
-        <a href="index.html#engineering">Почему KeyLine</a>
+        <h4>Быстрые переходы</h4>
+        <a href="index.html#portfolio">Избранные квартиры ЖК</a>
+        <a href="design.html#design-pdf">Дизайн-альбомы (PDF)</a>
+        <a href="index.html#calculator">Калькулятор ремонта</a>
+        <a href="houses.html#house-calculator">Калькулятор дома</a>
         <a href="blog.html">База знаний и статьи</a>
-        <a href="blog.html#faq">Вопросы и ответы (FAQ)</a>
+        <a href="blog.html#faq">18 вопросов и ответов</a>
       </div>
       <div class="footer__col">
         <h4>Услуги и направления</h4>
-        <a href="index.html#tariffs">Ремонт квартир (от $120/м²)</a>
-        <a href="design.html">Дизайн-проекты и 3D</a>
+        <a href="index.html">Ремонт квартир (от $120/м²)</a>
+        <a href="design.html">Дизайн-проекты (от $18/м²)</a>
         <a href="furniture.html">Корпусная мебель под заказ</a>
-        <a href="houses.html">Строительство частных домов</a>
+        <a href="houses.html">Строительство домов (от $300/м²)</a>
+        <a href="commercial.html">Коммерция и офисы (с НДС)</a>
       </div>
       <div class="footer__col">
         <h4>Контакты в Ташкенте</h4>
         <a href="tel:+998507816719" class="footer__phone">+998 50 781 67 19</a>
         <a href="tel:+998908154313" class="footer__phone">+998 90 815 43 13</a>
-        <a href="https://t.me/KamillaKeyLine" target="_blank" rel="noopener noreferrer" class="link-gold js-tg-link" data-tg-text="Здравствуйте! Пишу с сайта KeyLine по поводу ремонта квартиры.">Telegram: @KamillaKeyLine</a>
+        <a href="https://t.me/KamillaKeyLine" target="_blank" rel="noopener noreferrer" class="link-gold js-tg-link" data-tg-text="Здравствуйте! Пишу с сайта KeyLine по поводу портфолио и сметы.">Telegram: @KamillaKeyLine</a>
         <span class="footer__note">Консультации и запись на замер</span>
       </div>
     </div>
@@ -412,7 +512,6 @@
       <span>Ташкент, Республика Узбекистан</span>
     </div>
   </footer>
-
   <!-- ПЛАВАЮЩИЙ ВИДЖЕТ СВЯЗИ -->
   <div class="contact-fab" id="contactFab">
     <div class="contact-fab__menu" aria-hidden="true">
