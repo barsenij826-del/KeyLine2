@@ -234,10 +234,11 @@
     .mobile-menu__cta { display: grid; gap: 10px; margin-top: 16px; }
 
     /* Hero */
+   /* Hero */
     .hero { position: relative; overflow: hidden; padding: 36px 0 74px; min-height: clamp(500px, 76vh, 630px); display: flex; align-items: center; background: radial-gradient(circle at 80% 20%, rgba(212, 161, 62, 0.14), transparent 50%), #121211; }
-    .hero__bg-img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; pointer-events: none; }
+    .hero__bg-img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 68%; pointer-events: none; }
     .hero__bg-img.is-broken { display: none; }
-    .hero__overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(14, 13, 12, 0.92) 0%, rgba(14, 13, 12, 0.78) 46%, rgba(14, 13, 12, 0.22) 100%), linear-gradient(180deg, rgba(14, 13, 12, 0.4) 0%, rgba(14, 13, 12, 0.06) 38%, rgba(18, 18, 17, 0.88) 100%); }
+    .hero__overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(14, 13, 12, 0.91) 0%, rgba(14, 13, 12, 0.74) 44%, rgba(14, 13, 12, 0.15) 100%), linear-gradient(180deg, rgba(14, 13, 12, 0.34) 0%, rgba(14, 13, 12, 0.05) 38%, rgba(18, 18, 17, 0.86) 100%); }
     .hero__grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.24fr 0.76fr; gap: 32px; align-items: end; }
     .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 6px 13px; border-radius: 999px; background: rgba(18, 18, 17, 0.74); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(212, 161, 62, 0.42); font-size: 12.5px; font-weight: 600; color: #d4a13e; margin-bottom: 14px; }
     .eyebrow__dot { width: 7px; height: 7px; border-radius: 50%; background: #d4a13e; box-shadow: 0 0 10px #d4a13e; }
@@ -1585,6 +1586,7 @@
       areaIn?.addEventListener('input', () => { const v = parseInt(areaIn.value, 10); if (!isNaN(v)) areaRng.value = Math.max(30, Math.min(250, v)); updateDesignCalc(); });
       areaIn?.addEventListener('blur', () => { const v = parseInt(areaIn.value, 10); areaIn.value = isNaN(v) ? 75 : Math.max(25, Math.min(500, v)); updateDesignCalc(); });
       document.querySelectorAll('input[name="designProperty"], input[name="designTiming"]').forEach((r) => r.addEventListener('change', updateDesignCalc));
+      updateDesignCalc();
       // Кнопки «Рассчитать такой проект» из карточек PDF
       document.querySelectorAll('.js-calc-scroll').forEach((btn) => {
         btn.addEventListener('click', () => {
